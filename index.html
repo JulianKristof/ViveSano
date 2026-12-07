@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="ViveSano: información sobre alimentación, actividad física, descanso, autocuidado y bienestar emocional." name="description"/>
+<meta content="#236b83" name="theme-color"/>
+<title>ViveSano | Bienestar y Salud</title>
+<link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<style>
+/* ViveSano — estilos principales. CSS organizado por componentes y responsive. */
+:root {
+  color-scheme: light;
+  --blue: #236b83;
+  --blue-dark: #174e65;
+  --blue-soft: #eaf4f7;
+  --green: #399b89;
+  --green-dark: #247766;
+  --mint: #e9f5f1;
+  --ink: #20313b;
+  --muted: #63747c;
+  --paper: #ffffff;
+  --surface: #f6f9fa;
+  --line: #dce7e9;
+  --shadow: 0 14px 38px rgba(32, 67, 79, .09);
+  --radius: 22px;
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.65; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--green-dark); }
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e4a84b; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link:focus { position: fixed; top: 12px; left: 12px; z-index: 1000; padding: .7rem 1rem; background: #fff; border-radius: 8px; box-shadow: var(--shadow); }
+
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(220,231,233,.8); backdrop-filter: blur(12px); }
+.nav-shell { max-width: 1180px; min-height: 82px; padding: 0 28px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.2rem; letter-spacing: -.04em; line-height: 1.1; }
+.brand > span:last-child > span { color: var(--green); }
+.brand small { display: block; margin-top: 5px; color: var(--muted); font-size: .56rem; letter-spacing: .16em; font-weight: 700; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: white; background: linear-gradient(145deg, var(--green), var(--blue)); font-size: 1.25rem; }
+.primary-nav ul { display: flex; align-items: center; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.primary-nav a { display: block; padding: 10px 12px; border-radius: 999px; color: #52656e; font-size: .88rem; font-weight: 650; text-decoration: none; transition: background .2s, color .2s; }
+.primary-nav a:hover, .primary-nav a.active { background: var(--blue-soft); color: var(--blue-dark); }
+.primary-nav a.active { box-shadow: inset 0 -2px var(--green); }
+.menu-toggle { display: none; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--blue-dark); width: 44px; height: 44px; font-size: 1.25rem; cursor: pointer; }
+
+.hero { max-width: 1180px; min-height: 490px; margin: 34px auto 0; padding: 58px 70px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; overflow: hidden; border-radius: 30px; background: linear-gradient(115deg, #edf6f8 0%, #f1f8f5 100%); }
+.eyebrow { display: inline-block; color: var(--green-dark); font-size: .72rem; letter-spacing: .17em; font-weight: 800; }
+.hero h1 { margin: 16px 0 18px; font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.08; letter-spacing: -.065em; color: #243b49; }
+.hero h1 span { color: var(--blue); }
+.hero-copy > p { max-width: 520px; color: #536b75; font-size: 1.08rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 12px; text-decoration: none; font-weight: 750; font-size: .92rem; transition: transform .2s, box-shadow .2s; }
+.button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.button-primary { color: #fff; background: var(--blue); }
+.button-primary:hover { color: #fff; background: var(--blue-dark); }
+.button-outline { color: var(--blue-dark); border-color: #8bb4c1; background: rgba(255,255,255,.75); }
+.hero-copy .hero-note { margin-top: 25px; font-size: .82rem; color: #71838a; }
+.status-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--green); }
+.hero-art { position: relative; display: grid; place-items: center; min-height: 330px; }
+.art-orbit { position: absolute; border-radius: 50%; }
+.orbit-one { width: 290px; height: 290px; background: rgba(92,184,163,.16); }
+.orbit-two { width: 220px; height: 220px; border: 2px solid rgba(35,107,131,.2); }
+.art-heart { display: grid; place-items: center; width: 174px; height: 174px; border-radius: 48% 52% 50% 50%; color: white; background: linear-gradient(145deg, #43aa98, #247b85); box-shadow: 0 22px 40px rgba(35,107,131,.2); font-size: 6.5rem; transform: rotate(-4deg); }
+.art-spark { position: absolute; color: #e7ae55; font-size: 2.2rem; }
+.spark-one { top: 42px; left: 15%; }.spark-two { right: 12%; bottom: 50px; color: #6ea8c1; font-size: 3rem; }
+.art-caption { position: absolute; right: 1%; bottom: 15px; color: #73949b; font-size: .62rem; letter-spacing: .18em; line-height: 1.5; }
+
+.section-wrap { max-width: 1180px; margin: 0 auto; padding: 76px 28px 0; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 25px; }
+.section-heading h2 { margin: 7px 0 0; font-size: clamp(1.9rem, 3vw, 2.6rem); letter-spacing: -.05em; }
+.section-heading > p { max-width: 390px; margin: 0 0 5px; color: var(--muted); }
+.search-form { max-width: 580px; display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgba(32,67,79,.04); }
+.search-form > span { color: var(--green); font-size: 1.6rem; }
+.search-form input { flex: 1; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; }
+.search-form button { padding: 10px 18px; border: 0; border-radius: 10px; color: white; background: var(--blue); font-weight: 700; cursor: pointer; }
+.search-form button:hover { background: var(--blue-dark); }
+.search-status { min-height: 1.3em; color: var(--muted); font-size: .84rem; }
+.topic-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
+.topic-card { position: relative; min-height: 275px; padding: 22px 20px; border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 17px; background: white; box-shadow: 0 8px 24px rgba(32,67,79,.045); transition: transform .22s, box-shadow .22s; }
+.topic-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.card-orange { --accent: #e39a52; --tint: #fff2e5; }.card-blue { --accent: #347da2; --tint: #eaf4fa; }.card-purple { --accent: #8272b9; --tint: #f1eff9; }.card-coral { --accent: #d76d70; --tint: #fff0ef; }.card-green { --accent: #43a38f; --tint: #eaf7f2; }
+.topic-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 15px; color: var(--accent); background: var(--tint); font-size: 1.7rem; font-weight: 800; }
+.card-kicker { color: var(--muted); font-size: .61rem; letter-spacing: .13em; font-weight: 800; }
+.topic-card h3 { margin: 8px 0; font-size: 1.05rem; line-height: 1.25; }
+.topic-card p { min-height: 62px; margin: 0 0 16px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.text-link { color: var(--blue); font-size: .85rem; font-weight: 800; text-decoration: none; }
+.text-link span { margin-left: 5px; }
+.empty-state { padding: 24px; border-radius: 14px; color: var(--muted); background: var(--surface); }
+
+.daily-tip { display: flex; align-items: center; gap: 22px; margin-top: 76px; padding-top: 0; padding-bottom: 0; }
+.daily-tip > div:nth-child(2) { flex: 1; padding: 25px 30px; border-left: 5px solid var(--green); border-radius: 0 17px 17px 0; background: var(--mint); }
+.tip-mark { display: grid; place-items: center; width: 55px; height: 55px; flex: 0 0 auto; border-radius: 17px; color: #fff; background: var(--green); font-size: 1.5rem; }
+.daily-tip h2 { margin: 3px 0 5px; font-size: 1.3rem; }.daily-tip p { margin: 0; color: #4f6c69; }
+.tip-decoration { color: #b4d8ce; font-size: .8rem; font-weight: 900; letter-spacing: .15em; line-height: 1.3; }
+.responsibility { display: flex; align-items: center; gap: 16px; margin-top: 28px; margin-bottom: 78px; padding-top: 0; }
+.responsibility-icon { display: grid; place-items: center; width: 35px; height: 35px; flex: 0 0 auto; border-radius: 50%; color: #8c671b; background: #fff3d5; font-weight: 900; }
+.responsibility p { flex: 1; margin: 0; color: #6d6a5c; font-size: .85rem; }
+.responsibility a { font-size: .84rem; font-weight: 750; white-space: nowrap; }
+
+.page-hero { padding: 68px 28px 62px; background: linear-gradient(115deg, #edf6f8, #eff8f3); }
+.page-hero-inner { max-width: 1124px; margin: auto; }
+.page-hero h1 { margin: 10px 0 8px; color: #243b49; font-size: clamp(2.3rem, 4.5vw, 3.6rem); line-height: 1.12; letter-spacing: -.06em; }
+.page-hero p { max-width: 680px; margin: 0; color: #5b727b; font-size: 1.04rem; }
+.content-layout { max-width: 1124px; margin: 0 auto; padding: 58px 28px 82px; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 55px; }
+.article-main { min-width: 0; }
+.article-main h2 { margin: 34px 0 12px; color: #263e49; font-size: 1.45rem; letter-spacing: -.035em; }
+.article-main h2:first-child { margin-top: 0; }
+.article-main p { color: #52656d; }
+.summary-box, .remember-box, .notice-box, .support-box { margin: 0 0 28px; padding: 22px 25px; border-radius: 16px; background: var(--blue-soft); }
+.summary-box p, .remember-box p, .notice-box p, .support-box p { margin: 7px 0 0; color: #425c66; }
+.remember-box { border-left: 5px solid var(--green); background: var(--mint); }
+.remember-box h2, .notice-box h2, .support-box h2 { margin: 0; font-size: 1.15rem; }
+.notice-box { border: 1px solid #f0d89d; background: #fff8e8; }
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 22px 0 30px; }
+.mini-card { padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+.mini-symbol { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 8px; border-radius: 12px; background: var(--surface); font-size: 1.25rem; }
+.mini-card h3 { margin: 0 0 5px; font-size: 1rem; }.mini-card p { margin: 0; font-size: .9rem; }
+.check-list, .number-list { padding-left: 1.35rem; color: #52656d; }
+.check-list li, .number-list li { padding: 5px 0 5px 5px; }
+.check-list li::marker { color: var(--green); }.number-list li::marker { color: var(--blue); font-weight: 800; }
+.sources { padding-left: 1.2rem; color: #52656d; }.sources li { padding: 4px 0; }.sources a { overflow-wrap: anywhere; }
+.support-box { display: flex; align-items: flex-start; gap: 15px; border: 1px solid #cce7df; background: #eff9f5; }
+.support-icon { color: var(--green); font-size: 2rem; }
+.back-link { display: inline-block; margin-top: 36px; font-weight: 750; text-decoration: none; }
+.article-aside { padding-top: 8px; }
+.aside-card { position: sticky; top: 110px; margin-bottom: 16px; padding: 23px; border-radius: 17px; background: #f4f8fa; }
+.aside-card h2 { margin: 8px 0; font-size: 1.1rem; }.aside-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+.aside-icon { color: var(--green); font-size: 1.5rem; }.aside-soft { position: static; background: var(--mint); }
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 20px 0; }
+.team-card { padding: 20px; border: 1px solid var(--line); border-radius: 15px; }
+.team-avatar { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; color: white; background: var(--blue); font-weight: 800; }
+.team-card h3 { margin: 12px 0 4px; font-size: 1rem; }.team-card p { margin: 0; font-size: .88rem; }
+
+.site-footer { color: #dce9ec; background: #1e5368; }
+.footer-inner { max-width: 1180px; margin: auto; padding: 38px 28px 25px; display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center; }
+.footer-brand { color: white; font-size: 1.5rem; font-weight: 850; letter-spacing: -.05em; text-decoration: none; }.footer-brand span { color: #74c7b0; }
+.footer-inner p { margin: 5px 0 0; color: #c1d5db; font-size: .85rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }.footer-links a { color: white; font-size: .86rem; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }.copyright { grid-column: 1 / -1; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.17); }
+
+@media (max-width: 1050px) {
+  .nav-shell { padding: 0 22px; }.primary-nav a { padding: 9px 8px; font-size: .8rem; }
+  .hero { margin-left: 22px; margin-right: 22px; padding: 48px; }
+  .topic-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .nav-shell { min-height: 72px; }.menu-toggle { display: block; }
+  .primary-nav { position: absolute; top: 71px; left: 0; right: 0; padding: 0 18px; background: white; border-bottom: 1px solid var(--line); }
+  .primary-nav ul { display: none; padding: 8px 0 15px; align-items: stretch; flex-direction: column; }
+  .primary-nav ul.menu-open { display: flex; }
+  .primary-nav a { padding: 12px 14px; font-size: .94rem; }
+  .hero { min-height: auto; margin: 18px 14px 0; padding: 38px 26px 24px; grid-template-columns: 1fr; gap: 10px; border-radius: 22px; }
+  .hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }.hero-art { min-height: 245px; }
+  .orbit-one { width: 220px; height: 220px; }.orbit-two { width: 170px; height: 170px; }.art-heart { width: 135px; height: 135px; font-size: 5rem; }
+  .section-wrap { padding: 55px 18px 0; }.section-heading { display: block; }.section-heading > p { margin-top: 10px; }
+  .topic-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }.topic-card { min-height: 260px; padding: 18px 15px; }
+  .daily-tip { margin-top: 55px; gap: 12px; }.daily-tip > div:nth-child(2) { padding: 20px; }.tip-decoration { display: none; }
+  .responsibility { align-items: flex-start; flex-wrap: wrap; margin-bottom: 55px; }.responsibility p { flex-basis: calc(100% - 55px); }
+  .page-hero { padding: 48px 20px; }.content-layout { padding: 38px 20px 60px; grid-template-columns: 1fr; gap: 25px; }
+  .article-aside { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }.aside-card { position: static; margin: 0; padding: 18px; }
+  .footer-inner { grid-template-columns: 1fr; }.footer-links { gap: 15px; }.copyright { grid-column: auto; }
+}
+@media (max-width: 460px) {
+  .topic-grid, .info-grid, .team-grid { grid-template-columns: 1fr; }
+  .topic-card { min-height: auto; }.topic-card p { min-height: 0; }
+  .search-form { gap: 7px; padding-left: 11px; }.search-form button { padding: 10px 12px; }
+  .daily-tip { align-items: flex-start; }.tip-mark { width: 42px; height: 42px; border-radius: 13px; }
+  .article-aside { grid-template-columns: 1fr; }.support-box { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Ajuste de fidelidad visual al mockup original de ViveSano (Figura 1). */
+:root {
+  --blue: #347da5;
+  --blue-dark: #286b91;
+  --blue-soft: #edf6f9;
+  --green: #43a99a;
+  --green-dark: #2f9284;
+  --mint: #e4f5ef;
+  --ink: #263b4a;
+  --muted: #65747d;
+}
+.nav-shell { min-height: 76px; max-width: 1240px; }
+.brand-mark { width: 36px; height: 36px; border-radius: 50%; background: #43a99a; }
+.brand { color: #347da5; font-size: 1.16rem; letter-spacing: -.035em; }
+.brand small { display: none; }
+.primary-nav a { font-size: .82rem; padding: 9px 11px; color: #354957; border-radius: 0; }
+.primary-nav a:hover, .primary-nav a.active { color: #347da5; background: transparent; box-shadow: inset 0 -3px #43a99a; }
+.hero {
+  max-width: none; min-height: 360px; margin: 0; padding: 46px max(5.5vw, 28px);
+  border-radius: 0; grid-template-columns: 1fr .82fr; gap: 30px;
+  background: #edf6f9;
+}
+.hero h1 { max-width: 580px; margin: 8px 0 14px; font-size: clamp(2.35rem, 4vw, 3.55rem); line-height: 1.12; letter-spacing: -.055em; color: #263b4a; }
+.hero h1 span { color: #347da5; }
+.hero-copy > p { max-width: 470px; font-size: 1rem; line-height: 1.55; }
+.hero-actions { margin-top: 20px; gap: 10px; }
+.button { min-height: 42px; padding: 0 17px; border-radius: 9px; font-size: .86rem; }
+.button-primary { background: #347da5; }
+.button-outline { background: #fff; border: 1.5px solid #347da5; }
+.hero-copy .hero-note { display: none; }
+.hero-art { min-height: 280px; }
+.orbit-one { width: 270px; height: 270px; background: #d9f0e9; }
+.orbit-two { width: 205px; height: 235px; border: 0; background: #43a99a; }
+.art-heart { width: 0; height: 0; border-radius: 0; background: transparent; box-shadow: none; color: white; font-size: 4.5rem; transform: none; z-index: 1; }
+.art-spark { width: 18px; height: 18px; border-radius: 50%; background: #f3bd61; font-size: 0; }
+.spark-one { top: 46px; left: 12%; }
+.spark-two { right: 10%; bottom: 40px; background: #8ebbd7; }
+.art-caption { display: none; }
+.section-wrap { max-width: 1240px; padding-left: 28px; padding-right: 28px; }
+.section-heading { display: block; text-align: center; margin-bottom: 22px; }
+.section-heading h2 { margin: 0; font-family: Georgia, serif; font-size: 2rem; letter-spacing: -.025em; color: #263b4a; }
+.section-heading .eyebrow { display: none; }
+.section-heading > p { margin: 2px auto 0; font-size: .88rem; }
+.search-form { display: none; }
+.search-status { display: none; }
+.topic-grid { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px; margin-top: 20px; }
+.topic-card { min-height: 205px; padding: 16px 13px 14px; border: 1px solid #d5e0e5; border-top: 5px solid var(--accent); border-radius: 13px; text-align: center; box-shadow: 0 3px 8px rgba(38,59,74,.06); }
+.topic-card:hover { transform: translateY(-3px); }
+.topic-icon { width: 48px; height: 48px; margin: 0 auto 11px; border-radius: 50%; color: #fff; background: var(--accent); font-size: 1.45rem; }
+.card-kicker { display: none; }
+.topic-card h3 { min-height: 2.5em; margin: 4px 0 5px; font-family: Georgia, serif; font-size: 1rem; line-height: 1.2; }
+.topic-card p { min-height: 0; margin: 0 0 9px; font-size: .77rem; line-height: 1.35; }
+.text-link { font-family: Georgia, serif; font-size: .82rem; }
+.daily-tip { margin-top: 28px; padding-top: 0; gap: 0; }
+.daily-tip > div:nth-child(2) { padding: 13px 18px; border-left: 5px solid #43a99a; border-radius: 0 12px 12px 0; background: #e4f5ef; }
+.tip-mark, .tip-decoration { display: none; }
+.daily-tip h2 { display: inline; margin: 0 8px 0 0; color: #347da5; font-family: Georgia, serif; font-size: 1.02rem; }
+.daily-tip .eyebrow { display: none; }
+.daily-tip p { display: inline; font-size: .85rem; color: #354f55; }
+.responsibility { margin-top: 14px; margin-bottom: 28px; padding-top: 0; gap: 12px; padding: 10px 14px; border: 1px solid #e7bd59; border-radius: 10px; background: #fff8e7; }
+.responsibility-icon { width: 26px; height: 26px; background: #f5d77e; color: #916d1c; }
+.responsibility p { color: #4c5152; font-size: .8rem; }
+.responsibility a { font-size: .8rem; }
+.site-footer { background: #347da5; }
+.footer-inner { padding-top: 18px; padding-bottom: 17px; }
+.footer-brand { font-size: 1.1rem; }
+.footer-inner p { font-size: .78rem; }
+.footer-links a { font-size: .78rem; }
+.copyright { display: none; }
+
+/* Las páginas internas conservan la plantilla de contenido especificada en el PDF. */
+.page-hero { background: #edf6f9; padding-top: 48px; padding-bottom: 42px; }
+.page-hero h1 { color: #263b4a; }
+.summary-box { border-left: 5px solid #43a99a; }
+.aside-card { border-radius: 12px; }
+@media (max-width: 760px) {
+  .hero { padding: 34px 22px 18px; grid-template-columns: 1fr; }
+  .hero-art { min-height: 220px; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .topic-card { min-height: 0; padding: 17px; }
+  .topic-card h3 { min-height: 0; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .button { width: 100%; }
+  .daily-tip { margin-top: 22px; }
+  .responsibility { margin-bottom: 25px; }
+}
+@media (max-width: 460px) {
+  .topic-grid { grid-template-columns: 1fr; }
+  .section-wrap { padding-left: 16px; padding-right: 16px; }
+  .daily-tip > div:nth-child(2) { padding: 13px; }
+}
+
+
+/* Ajustes finales para móviles y tabletas: priorizan el diseño adaptable. */
+@media (max-width: 900px) {
+  .nav-shell {
+    min-height: 70px;
+    padding: 0 18px;
+  }
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 44px;
+  }
+  .primary-nav {
+    position: absolute;
+    top: 69px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 20px rgba(38,59,74,.08);
+  }
+  .primary-nav ul {
+    display: none;
+    padding: 8px 0 14px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .primary-nav ul.menu-open {
+    display: flex;
+  }
+  .primary-nav a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: .94rem;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, .75fr);
+    min-height: 0;
+    padding: 34px 28px;
+    gap: 14px;
+  }
+  .hero-art {
+    min-width: 0;
+    min-height: 220px;
+  }
+  .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    overflow-x: hidden;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 32px 20px 14px;
+    gap: 4px;
+  }
+  .hero h1 {
+    font-size: clamp(2.15rem, 9.5vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+  .hero-copy > p {
+    font-size: .96rem;
+  }
+  .hero-art {
+    min-height: 190px;
+    width: 100%;
+  }
+  .orbit-one {
+    width: 180px;
+    height: 180px;
+  }
+  .orbit-two {
+    width: 138px;
+    height: 158px;
+  }
+  .art-heart {
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #43aa98, #247b85);
+    box-shadow: 0 14px 28px rgba(35,107,131,.18);
+    color: #fff;
+    font-size: 3.6rem;
+  }
+  .spark-one {
+    top: 18px;
+    left: 18%;
+  }
+  .spark-two {
+    right: 16%;
+    bottom: 22px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .button {
+    width: 100%;
+  }
+  .section-wrap {
+    padding: 42px 16px 0;
+  }
+  .section-heading {
+    padding: 0 2px;
+  }
+  .section-heading h2 {
+    font-size: 1.7rem;
+  }
+  .topic-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .topic-card {
+    min-height: 0;
+    padding: 18px;
+  }
+  .topic-card h3,
+  .topic-card p {
+    min-height: 0;
+  }
+  .daily-tip {
+    align-items: stretch;
+    margin-top: 28px;
+  }
+  .daily-tip > div:nth-child(2) {
+    min-width: 0;
+    padding: 14px;
+  }
+  .daily-tip p {
+    display: block;
+    margin-top: 5px;
+  }
+  .responsibility {
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+  }
+  .responsibility p {
+    flex: 1 1 calc(100% - 42px);
+    min-width: 0;
+  }
+  .responsibility a {
+    margin-left: 36px;
+  }
+  .page-hero {
+    padding: 38px 18px 32px;
+  }
+  .page-hero h1 {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+    overflow-wrap: anywhere;
+  }
+  .content-layout {
+    padding: 30px 18px 48px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .article-main {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .article-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary-box,
+  .remember-box,
+  .notice-box,
+  .support-box {
+    padding: 17px;
+  }
+  .footer-inner {
+    padding: 25px 18px 20px;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 1.02rem;
+  }
+  .hero {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .section-wrap {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .search-form button {
+    padding: 9px 10px;
+  }
+}
+
+
+/* Navegación interna de la página unificada */
+.single-page-section, #inicio { scroll-margin-top: 96px; }
+
+/* Navegación por pantallas horizontales: el desplazamiento solo ocurre al elegir una sección. */
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+body { overflow-y: hidden; }
+#contenido { width: 100%; height: calc(100dvh - 82px); overflow: hidden; }
+.slides-viewport { width: 100%; height: 100%; overflow: hidden; position: relative; }
+.slides-track { display: flex; width: 100%; height: 100%; transition: transform .68s cubic-bezier(.22,.75,.25,1); will-change: transform; }
+.slide-panel { flex: 0 0 100%; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; touch-action: pan-y; }
+.slide-panel > section { max-width: 100%; }
+.slide-panel[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+.slide-panel[aria-hidden="false"] { visibility: visible; pointer-events: auto; }
+.slide-panel #site-footer { margin-top: 36px; }
+@media (max-width: 760px) {
+  #contenido { height: calc(100dvh - 72px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slides-track { transition: none; }
+}
+
+/* Experiencia de navegación refinada: transiciones suaves entre apartados independientes. */
+html, body { width: 100%; max-width: 100%; overflow: hidden; }
+body { overflow: hidden; }
+#contenido { width: 100%; height: calc(100dvh - 76px); overflow: hidden; }
+.slides-viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.slides-track { position: relative; width: 100%; height: 100%; }
+.slide-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(9px);
+  transition: opacity .28s ease, transform .34s cubic-bezier(.2,.7,.25,1), visibility .28s;
+  pointer-events: none;
+}
+.slide-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.slide-panel[aria-hidden="true"] { pointer-events: none; }
+.slide-panel #site-footer { margin-top: 36px; }
+@media (max-width: 760px) {
+  #contenido { height: calc(100dvh - 70px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-panel { transition: none; transform: none; }
+}
+
+/* Resumen compacto en Inicio */
+.hero { grid-template-rows: auto auto; }
+.home-overview {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(210px, .8fr) 2fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+  padding: 18px 20px;
+  border: 1px solid #d9e8e8;
+  border-radius: 14px;
+  background: rgba(255,255,255,.72);
+}
+.home-overview-heading h2 {
+  margin: 4px 0 3px;
+  color: #263b4a;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.home-overview-heading p { margin: 0; color: #65747d; font-size: .78rem; line-height: 1.4; }
+.overview-items { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; }
+.overview-items a {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 5px;
+  border-radius: 10px;
+  color: #354957;
+  text-align: center;
+  text-decoration: none;
+  transition: background .18s, transform .18s;
+}
+.overview-items a:hover { background: #edf6f9; transform: translateY(-2px); }
+.overview-items a > span { color: #347da5; font-size: 1.3rem; line-height: 1.2; }
+.overview-items strong { font-size: .72rem; line-height: 1.2; }
+.overview-items small { color: #71818a; font-size: .63rem; line-height: 1.2; }
+.life-advice-link {
+  grid-column: 1 / -1;
+  justify-self: end;
+  color: #2f9284;
+  font-size: .8rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.life-advice-link:hover { text-decoration: underline; }
+
+/* Explorar temas: búsqueda visible, tarjetas más claras y con mejor jerarquía. */
+#temas.section-wrap { padding-top: 46px; padding-bottom: 55px; }
+#temas .section-heading { margin-bottom: 18px; }
+#temas .section-heading h2 { font-size: clamp(1.8rem,3vw,2.25rem); }
+#temas .section-heading > p { max-width: 560px; line-height: 1.5; }
+#temas .search-form {
+  display: flex;
+  max-width: 680px;
+  margin: 0 auto 6px;
+  border-color: #d5e3e7;
+  border-radius: 12px;
+}
+#temas .search-status { max-width: 680px; margin: 0 auto; }
+#temas .topic-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 15px; margin-top: 17px; }
+#temas .topic-card {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px 16px 16px;
+  border: 1px solid #dce7e9;
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  text-align: left;
+  box-shadow: 0 5px 17px rgba(38,59,74,.055);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+#temas .topic-card:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgba(38,59,74,.1); }
+#temas .topic-icon { margin: 0 0 12px; width: 43px; height: 43px; border-radius: 12px; }
+#temas .card-kicker { display: block; color: var(--accent); font-size: .62rem; letter-spacing: .12em; }
+#temas .topic-card h3 { min-height: 2.35em; margin: 5px 0 7px; font-family: Georgia,serif; font-size: 1.02rem; }
+#temas .topic-card p { flex: 1; min-height: 0; margin: 0 0 13px; font-size: .79rem; line-height: 1.45; }
+#temas .text-link { display: inline-flex; align-items: center; padding-top: 8px; border-top: 1px solid #edf1f2; width: 100%; font-size: .82rem; }
+#temas .empty-state { max-width: 680px; margin: 16px auto 0; }
+
+/* El bloque de consejo permanece estático; solo cambia el texto del apartado activo. */
+.article-aside .aside-card {
+  animation: none !important;
+  transition: none !important;
+}
+.article-aside .aside-card p {
+  transition: none !important;
+  animation: none !important;
+}
+.daily-tip { max-width: 100%; min-height: 100%; margin: 0; padding: 70px max(7vw,28px); align-items: center; }
+.daily-tip > div:nth-child(2) {
+  max-width: 850px;
+  padding: 30px 34px;
+  border-left-width: 5px;
+  border-radius: 0 16px 16px 0;
+}
+.daily-tip h2 { display: block; margin: 5px 0 10px; font-size: 1.8rem; }
+.daily-tip p { display: block; max-width: 700px; font-size: 1.05rem; line-height: 1.65; }
+.daily-tip .eyebrow { display: inline-block; }
+.daily-tip .tip-mark { display: grid; }
+.responsibility { max-width: 950px; min-height: 100%; margin: 0 auto; padding: 70px 30px; align-content: center; }
+@media (max-width: 900px) {
+  .home-overview { grid-template-columns: 1fr; gap: 12px; }
+  #temas .topic-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .hero { grid-template-columns: 1fr; }
+  .home-overview { padding: 15px; }
+  .overview-items { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .overview-items a:last-child { grid-column: 1 / -1; }
+  .life-advice-link { justify-self: start; }
+  #temas.section-wrap { padding: 34px 16px 40px; }
+  #temas .topic-grid { grid-template-columns: 1fr; }
+  #temas .topic-card { min-height: 0; padding: 17px; }
+  #temas .topic-card h3 { min-height: 0; }
+  .daily-tip { padding: 38px 18px; }
+  .daily-tip > div:nth-child(2) { padding: 20px; }
+  .daily-tip h2 { font-size: 1.5rem; }
+  .responsibility { padding: 42px 18px; }
+}
+
+
+/* Inicio: resumen centrado y exploración en el mismo panel, sin buscador. */
+#inicio .home-overview {
+  grid-template-columns: minmax(0,1fr);
+  gap: 15px;
+  padding: 22px 24px 18px;
+}
+#inicio .home-overview-heading { text-align: center; }
+#inicio .home-overview-heading h2 { font-size: 1.3rem; }
+#inicio .home-overview-heading p { font-size: .88rem; }
+#inicio .overview-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+#inicio .overview-items a {
+  flex: 0 1 calc((100% - 48px) / 5);
+  min-width: 0;
+  padding: 10px 5px;
+  gap: 5px;
+  justify-content: flex-start;
+  text-align: center;
+}
+#inicio .overview-items a > .overview-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 5px;
+  border-radius: 20px;
+  background: #edf6f9;
+  color: #347da5;
+}
+#inicio .overview-icon svg { display: block; width: 37px; height: 37px; }
+#inicio .overview-items a:nth-child(1) .overview-icon { color: #bd7532; background: #fff2e5; }
+#inicio .overview-items a:nth-child(3) .overview-icon { color: #8272b9; background: #f1eff9; }
+#inicio .overview-items a:nth-child(4) .overview-icon { color: #c65f66; background: #fff0ef; }
+#inicio .overview-items a:nth-child(5) .overview-icon { color: #2f9284; background: #e4f5ef; }
+#inicio .overview-items strong { font-size: .88rem; line-height: 1.3; }
+#inicio .overview-items small { font-size: .76rem; line-height: 1.35; }
+#inicio .life-advice-link { order: 1; justify-self: center; }
+#inicio #temas { scroll-margin-top: 0; }
+#temas .topic-card { align-items: center; text-align: center; padding: 22px 15px 17px; }
+#temas .topic-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 14px;
+  border-radius: 19px;
+  background: var(--tint);
+  color: var(--accent);
+}
+#temas .topic-icon svg { display: block; width: 40px; height: 40px; }
+#temas .topic-card h3 { width: 100%; }
+#temas .topic-card p { width: 100%; font-size: .84rem; }
+#temas .text-link { justify-content: center; }
+@media (max-width: 900px) {
+  #inicio .overview-items a { flex-basis: calc((100% - 24px) / 3); }
+  #temas .topic-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  #temas .topic-card { flex: 0 1 calc((100% - 30px) / 3); }
+}
+@media (max-width: 600px) {
+  #inicio .home-overview { padding: 18px 12px; gap: 12px; }
+  #inicio .overview-items { gap: 8px; }
+  #inicio .overview-items a { flex-basis: calc((100% - 8px) / 2); }
+  #inicio .overview-items a > .overview-icon { width: 62px; height: 62px; }
+  #inicio .overview-icon svg { width: 34px; height: 34px; }
+  #temas .topic-card { flex-basis: 100%; max-width: 420px; }
+  #temas .topic-card h3 { min-height: 0; }
+}
+
+</style>
+<script>
+(() => {
+  "use strict";
+
+  const navItems = [
+    ["Inicio", "#inicio", "home"],
+    ["Alimentación", "#alimentacion", "alimentacion"],
+    ["Actividad física", "#actividad-fisica", "actividad"],
+    ["Descanso", "#descanso", "descanso"],
+    ["Autocuidado", "#autocuidado", "autocuidado"],
+    ["Bienestar emocional", "#bienestar-emocional", "emocional"],
+    ["Acerca del proyecto", "#acerca", "acerca"]
+  ];
+
+  function renderSharedLayout() {
+    const header = document.getElementById("site-header");
+    const footer = document.getElementById("site-footer");
+    if (header) {
+      const active = header.dataset.active || "home";
+      header.innerHTML = `
+        <header class="site-header">
+          <div class="nav-shell">
+            <a class="brand" href="#inicio" aria-label="ViveSano, ir al inicio">
+              <span class="brand-mark" aria-hidden="true">♥</span>
+              <span>Vive<span>Sano</span><small>BIENESTAR Y SALUD</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+              <span class="sr-only">Abrir menú de navegación</span><span aria-hidden="true">☰</span>
+            </button>
+            <nav class="primary-nav" aria-label="Navegación principal">
+              <ul id="primary-menu">${navItems.map(([label, href, key]) =>
+                `<li><a href="${href}"${active === key ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`
+              ).join("")}</ul>
+            </nav>
+          </div>
+        </header>`;
+      const toggle = header.querySelector(".menu-toggle");
+      const menu = header.querySelector("#primary-menu");
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        menu.classList.toggle("menu-open", !expanded);
+        toggle.querySelector("span[aria-hidden]").textContent = expanded ? "☰" : "×";
+      });
+    }
+    if (footer) {
+      footer.innerHTML = `
+        <footer class="site-footer">
+          <div class="footer-inner">
+            <div><a class="footer-brand" href="#inicio">ViveSano<span>.</span></a><p>Bienestar y salud, un paso a la vez.</p></div>
+            <div class="footer-links"><a href="#acerca">Acerca del proyecto</a><a href="#acerca-aviso">Aviso de uso responsable</a></div>
+            <p class="copyright">© <span id="current-year"></span> ViveSano · Proyecto educativo.</p>
+          </div>
+        </footer>`;
+      const year = footer.querySelector("#current-year");
+      if (year) year.textContent = new Date().getFullYear();
+    }
+  }
+
+  function setupDailyTip() {
+    const target = document.getElementById("daily-tip");
+    if (!target) return;
+    const tips = [
+      "Beber agua a lo largo del día ayuda a mantener tu cuerpo hidratado.",
+      "Una caminata corta puede ser una forma sencilla de incorporar movimiento.",
+      "Tomar pausas breves durante tus actividades ayuda a cambiar de postura.",
+      "Preparar un horario de descanso puede ayudarte a crear una rutina.",
+      "Dedicar unos minutos a una actividad que disfrutas también es autocuidado.",
+      "Incluir variedad de alimentos es una manera práctica de cuidar tu alimentación."
+    ];
+    const day = Math.floor(Date.now() / 86400000);
+    target.textContent = tips[day % tips.length];
+  }
+
+  function setupHorizontalSections() {
+    const main = document.getElementById("contenido");
+    if (!main) return;
+
+    const originalSections = [...main.children];
+    const track = document.createElement("div");
+    track.className = "slides-track";
+    const viewport = document.createElement("div");
+    viewport.className = "slides-viewport";
+    viewport.setAttribute("aria-live", "polite");
+
+    // Cada apartado conserva su propio panel; el inicio no absorbe los demás contenidos.
+    const panels = originalSections.map(node => {
+      const panel = document.createElement("section");
+      panel.className = "slide-panel";
+      panel.dataset.panel = node.id || "";
+      panel.appendChild(node);
+      track.appendChild(panel);
+      return panel;
+    });
+
+    viewport.appendChild(track);
+    main.replaceChildren(viewport);
+
+    const footer = document.getElementById("site-footer");
+    if (footer && panels.length) panels[panels.length - 1].appendChild(footer);
+
+    const navLinks = [...document.querySelectorAll(".primary-nav a")];
+    const keyById = {
+      inicio: "home",
+      alimentacion: "alimentacion",
+      "actividad-fisica": "actividad",
+      descanso: "descanso",
+      autocuidado: "autocuidado",
+      "bienestar-emocional": "emocional",
+      acerca: "acerca"
+    };
+
+    const stepTips = {
+      alimentacion: "Empieza con una elección sencilla: agrega variedad a tus comidas y ten agua simple disponible durante el día.",
+      "actividad-fisica": "Busca una forma de movimiento que disfrutes. Caminar, bailar o hacer pausas activas también cuentan.",
+      descanso: "Cuida tus momentos de recuperación: una rutina tranquila y pausas durante el día pueden marcar una diferencia.",
+      autocuidado: "Reserva un momento para atender tus necesidades. Organizar una prioridad pequeña también es autocuidado.",
+      "bienestar-emocional": "Date permiso de reconocer cómo te sientes. Hablar con alguien de confianza también puede ayudarte.",
+      acerca: "ViveSano reúne información general para orientar, aprender y fomentar hábitos saludables de manera gradual."
+    };
+
+    function showPanel(index, hash, updateHistory = true) {
+      const next = Math.max(0, Math.min(index, panels.length - 1));
+      panels.forEach((panel, i) => {
+        const active = i === next;
+        panel.classList.toggle("is-active", active);
+        panel.setAttribute("aria-hidden", String(!active));
+        panel.inert = !active;
+        if (active) panel.scrollTop = 0;
+      });
+
+      const id = panels[next].dataset.panel || "inicio";
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+
+      const tip = panels[next].querySelector(".article-aside .aside-card:not(.aside-soft) p");
+      if (tip) tip.textContent = stepTips[id] || "Elige una idea pequeña y realista. Los cambios cotidianos pueden construirse poco a poco.";
+      if (updateHistory && hash) history.replaceState(null, "", hash);
+    }
+
+    function navigateToHash(hash, updateHistory = true) {
+      const id = (hash || "#inicio").slice(1);
+      const index = panels.findIndex(panel => panel.dataset.panel === id);
+      if (index >= 0) {
+        showPanel(index, hash, updateHistory);
+        return;
+      }
+
+      const target = document.getElementById(id);
+      if (target) {
+        const parentPanel = target.closest(".slide-panel");
+        const panelIndex = panels.indexOf(parentPanel);
+        if (panelIndex >= 0) {
+          if (!parentPanel.classList.contains("is-active")) {
+            showPanel(panelIndex, hash, updateHistory);
+          } else if (updateHistory && hash) {
+            history.replaceState(null, "", hash);
+          }
+          requestAnimationFrame(() => {
+            const top = target.getBoundingClientRect().top
+              - parentPanel.getBoundingClientRect().top + parentPanel.scrollTop;
+            parentPanel.scrollTo({
+              top: Math.max(0, top),
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+            });
+          });
+        }
+      }
+    }
+
+    document.addEventListener("click", event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      if (!hash || hash === "#") return;
+      event.preventDefault();
+      navigateToHash(hash);
+
+      const toggle = document.querySelector(".menu-toggle");
+      const menu = document.querySelector("#primary-menu");
+      if (toggle && menu && menu.classList.contains("menu-open")) {
+        menu.classList.remove("menu-open");
+        toggle.setAttribute("aria-expanded", "false");
+        const icon = toggle.querySelector('span[aria-hidden]');
+        if (icon) icon.textContent = "☰";
+      }
+    });
+
+    window.addEventListener("hashchange", () => navigateToHash(location.hash, false));
+    const initialHash = location.hash || "#inicio";
+    showPanel(0, "#inicio", false);
+    if (initialHash !== "#inicio") navigateToHash(initialHash, false);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderSharedLayout();
+    setupDailyTip();
+    setupHorizontalSections();
+  });
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div id="site-header"></div>
+<main id="contenido">
+<section id="inicio" class="home-page">
+<section class="hero">
+<div class="hero-copy">
+<span class="eyebrow">BIENESTAR Y SALUD</span>
+<h1>Cuida tu cuerpo,<br/><span>cuida tu mente.</span></h1>
+<p>Información clara y confiable para construir hábitos saludables, a tu ritmo.</p>
+<div class="hero-actions">
+<a class="button button-primary" href="#temas">Explorar temas</a>
+<a class="button button-outline" href="#acerca">Conocer el proyecto</a>
+</div>
+<p class="hero-note"><span class="status-dot"></span> Ideas sencillas para sentirte mejor cada día.</p>
+</div>
+<div aria-label="Ilustración de un corazón rodeado de formas suaves que representan el bienestar" class="hero-art" role="img">
+<div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+<div class="art-heart">♥</div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
+<div class="art-caption">BIENESTAR<br/><strong>INTEGRAL</strong></div>
+</div>
+<div class="home-overview" aria-label="Resumen de los temas de ViveSano">
+  <div class="home-overview-heading"><span class="eyebrow">BIENESTAR INTEGRAL</span><h2>Todo lo que encontrarás en ViveSano</h2><p>Información práctica organizada en cinco áreas para acompañarte en tus hábitos cotidianos.</p></div>
+  <a class="life-advice-link" href="#consejo-vida">✦ Leer el Consejo de Vida <span aria-hidden="true">→</span></a>
+  <div class="overview-items">
+    <a href="#alimentacion"><span class="overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8c-1.5-2-4.8-2.5-7-.5C1 11 4 20 8 21c1.5.4 2.5-1 4-1s2.5 1.4 4 1c4-1 7-10 3-13.5-2.2-2-5.5-1.5-7 .5Z"/><path d="M12 8c0-3 1.5-5 5-5M12 7c-2.5 0-4-1.5-4-4"/></svg></span><strong>Alimentación</strong><small>Variedad e hidratación</small></a>
+    <a href="#actividad-fisica"><span class="overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="15.5" cy="4.5" r="2"/><path d="m7 21 4-6m2 6-2-6 3-5 3 3 4 1M4 12l4-4 4 1 2 1"/></svg></span><strong>Actividad física</strong><small>Movimiento a tu ritmo</small></a>
+    <a href="#descanso"><span class="overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 15.6A9 9 0 0 1 8.4 3.2 9 9 0 1 0 20.8 15.6Z"/><path d="M17 3v6M14 6h6"/></svg></span><strong>Descanso</strong><small>Sueño y pausas</small></a>
+    <a href="#autocuidado"><span class="overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 9.5c0 5-8.8 10.5-8.8 10.5S3.2 14.5 3.2 9.5a4.5 4.5 0 0 1 8.8-1.4 4.5 4.5 0 0 1 8.8 1.4Z"/></svg></span><strong>Autocuidado</strong><small>Hábitos y organización</small></a>
+    <a href="#bienestar-emocional"><span class="overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 14.5a4.5 4.5 0 0 0 8 0M8.5 9.5h.01m7 0h.01" stroke-linecap="round"/></svg></span><strong>Bienestar emocional</strong><small>Emociones y apoyo</small></a>
+  </div>
+</div>
+</section>
+<section aria-labelledby="titulo-temas" class="section-wrap" id="temas">
+<div class="section-heading">
+<div><span class="eyebrow">DESCUBRE Y APRENDE</span><h2 id="titulo-temas">Explora por tema</h2></div>
+<p>Explora cada área, descubre recomendaciones prácticas y elige las ideas que mejor se adapten a tu vida cotidiana.</p>
+</div>
+<div class="topic-grid" id="topic-grid">
+<article class="topic-card card-orange">
+<div aria-hidden="true" class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8c-1.5-2-4.8-2.5-7-.5C1 11 4 20 8 21c1.5.4 2.5-1 4-1s2.5 1.4 4 1c4-1 7-10 3-13.5-2.2-2-5.5-1.5-7 .5Z"/><path d="M12 8c0-3 1.5-5 5-5M12 7c-2.5 0-4-1.5-4-4"/></svg></div><span class="card-kicker">ALIMENTACIÓN</span>
+<h3>Alimentación equilibrada</h3><p>Ideas para combinar alimentos variados, reconocer grupos de alimentos y cuidar la hidratación.</p>
+<a class="text-link" href="#alimentacion">Ver más <span aria-hidden="true">↗</span></a>
+</article>
+<article class="topic-card card-blue">
+<div aria-hidden="true" class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="15.5" cy="4.5" r="2"/><path d="m7 21 4-6m2 6-2-6 3-5 3 3 4 1M4 12l4-4 4 1 2 1"/></svg></div><span class="card-kicker">MOVIMIENTO</span>
+<h3>Actividad física</h3><p>Opciones de movimiento cotidiano, pausas activas y formas de comenzar gradualmente.</p>
+<a class="text-link" href="#actividad-fisica">Ver más <span aria-hidden="true">↗</span></a>
+</article>
+<article class="topic-card card-purple">
+<div aria-hidden="true" class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 15.6A9 9 0 0 1 8.4 3.2 9 9 0 1 0 20.8 15.6Z"/><path d="M17 3v6M14 6h6"/></svg></div><span class="card-kicker">RECUPERACIÓN</span>
+<h3>Descanso</h3><p>Hábitos generales para favorecer el sueño, recuperar energía y hacer pausas.</p>
+<a class="text-link" href="#descanso">Ver más <span aria-hidden="true">↗</span></a>
+</article>
+<article class="topic-card card-coral">
+<div aria-hidden="true" class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 9.5c0 5-8.8 10.5-8.8 10.5S3.2 14.5 3.2 9.5a4.5 4.5 0 0 1 8.8-1.4 4.5 4.5 0 0 1 8.8 1.4Z"/></svg></div><span class="card-kicker">CUIDADO PERSONAL</span>
+<h3>Autocuidado</h3><p>Organización del tiempo, atención a tus necesidades y pequeñas rutinas personales.</p>
+<a class="text-link" href="#autocuidado">Ver más <span aria-hidden="true">↗</span></a>
+</article>
+<article class="topic-card card-green">
+<div aria-hidden="true" class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 14.5a4.5 4.5 0 0 0 8 0M8.5 9.5h.01m7 0h.01" stroke-linecap="round"/></svg></div><span class="card-kicker">EQUILIBRIO</span>
+<h3>Bienestar emocional</h3><p>Ideas para reconocer emociones, hacer pausas conscientes y buscar apoyo.</p>
+<a class="text-link" href="#bienestar-emocional">Ver más <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+</section>
+</section><!-- Fin de Inicio -->
+<section aria-labelledby="tip-title" class="daily-tip section-wrap single-page-section" id="consejo-vida">
+<div aria-hidden="true" class="tip-mark">✦</div>
+<div><span class="eyebrow">UNA IDEA PARA TU BIENESTAR</span><h2 id="tip-title">Consejo de Vida</h2><p id="daily-tip">Beber agua a lo largo del día ayuda a mantener tu cuerpo hidratado.</p></div>
+<span aria-hidden="true" class="tip-decoration">VIVE<br/>SANO</span>
+</section>
+<section aria-label="Aviso de uso responsable" class="responsibility section-wrap single-page-section" id="aviso-responsable">
+<span aria-hidden="true" class="responsibility-icon">i</span>
+<p><strong>Información para orientarte.</strong> Este sitio es exclusivamente informativo y no sustituye la atención, el diagnóstico ni las recomendaciones de profesionales de la salud.</p>
+<a href="#acerca-aviso">Leer aviso</a>
+</section>
+<section class="single-page-section" id="alimentacion">
+<section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">VIVESANO · BIENESTAR Y SALUD</span><h1>Alimentación equilibrada</h1><p>Conoce ideas generales para combinar alimentos variados, mantenerte hidratado y organizar tus comidas.</p></div></section>
+<article class="content-layout">
+<div class="article-main">
+<div class="summary-box"><span class="eyebrow">EN RESUMEN</span><p>Una alimentación equilibrada busca variedad, moderación y alimentos que aporten los nutrientes que tu cuerpo necesita.</p></div>
+<h2>La importancia de la variedad</h2>
+<p>Incluir distintos grupos de alimentos ayuda a obtener una combinación amplia de nutrientes. Procura que tus comidas incorporen frutas y verduras, cereales o tubérculos, leguminosas y alimentos que aporten proteínas, de acuerdo con tus posibilidades y necesidades.</p>
+<div class="info-grid">
+<section class="mini-card"><span class="mini-symbol">🥬</span><h3>Frutas y verduras</h3><p>Aportan fibra, vitaminas y minerales. Busca variedad de colores y opciones de temporada.</p></section>
+<section class="mini-card"><span class="mini-symbol">🌾</span><h3>Cereales y tubérculos</h3><p>Son fuentes de energía. Cuando sea posible, elige opciones integrales y variadas.</p></section>
+<section class="mini-card"><span class="mini-symbol">豆</span><h3>Leguminosas y proteínas</h3><p>Frijoles, lentejas, huevo y otras opciones pueden formar parte de comidas variadas.</p></section>
+<section class="mini-card"><span class="mini-symbol">💧</span><h3>Hidratación</h3><p>Ten agua simple disponible y bebe durante el día, considerando tu actividad y entorno.</p></section>
+</div>
+<h2>Ideas para organizar tus comidas</h2>
+<ul class="check-list"><li>Planea algunas comidas con anticipación para facilitar tus decisiones.</li><li>Incluye frutas o verduras de distintas variedades.</li><li>Presta atención a tus señales de hambre y saciedad.</li><li>Prefiere agua simple como bebida habitual cuando sea adecuada para ti.</li><li>Disfruta tus alimentos y procura comer en un ambiente tranquilo.</li></ul>
+<div class="remember-box"><h2>Recuerda</h2><p>No existe una única combinación adecuada para todas las personas. La edad, actividad, cultura, disponibilidad de alimentos y condiciones individuales influyen en las necesidades. Si necesitas orientación personalizada, consulta a un profesional de nutrición o salud.</p></div>
+<h2>Fuentes consultadas</h2>
+<ul class="sources"><li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" rel="noopener noreferrer" target="_blank">Organización Mundial de la Salud — Healthy diet</a>.</li><li><a href="https://www.gob.mx/salud" rel="noopener noreferrer" target="_blank">Secretaría de Salud de México</a>.</li></ul>
+<a class="back-link" href="#temas">↑ Volver a los temas</a>
+</div>
+<aside class="article-aside">
+<div class="aside-card"><span class="aside-icon">✦</span><h2>Un paso a la vez</h2><p>Empieza con una elección sencilla: agrega variedad a tus comidas y ten agua simple disponible durante el día.</p></div>
+<div class="aside-card aside-soft"><h2>Recuerda</h2><p>Las necesidades y circunstancias de cada persona son diferentes.</p></div>
+</aside>
+</article>
+</section><section class="single-page-section" id="actividad-fisica">
+<section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">VIVESANO · BIENESTAR Y SALUD</span><h1>Actividad física</h1><p>Descubre los beneficios del movimiento y algunas maneras sencillas de incorporarlo gradualmente a tu rutina.</p></div></section>
+<article class="content-layout">
+<div class="article-main">
+<div class="summary-box"><span class="eyebrow">EN RESUMEN</span><p>La actividad física incluye todo movimiento corporal que implique gasto de energía. Caminar, bailar, jugar o realizar tareas cotidianas también cuentan.</p></div>
+<h2>¿Por qué es importante moverse?</h2>
+<p>La actividad física regular puede contribuir a la salud del corazón, los músculos y los huesos, favorecer el descanso y apoyar el bienestar emocional. Cada movimiento cuenta y es posible comenzar con actividades adecuadas a tu condición.</p>
+<div class="info-grid">
+<section class="mini-card"><span class="mini-symbol">🚶</span><h3>Caminar</h3><p>Una caminata cómoda puede ser una forma accesible de comenzar.</p></section>
+<section class="mini-card"><span class="mini-symbol">💃</span><h3>Bailar</h3><p>Muévete con música que disfrutes y ajusta la intensidad a tu ritmo.</p></section>
+<section class="mini-card"><span class="mini-symbol">🧘</span><h3>Estiramientos</h3><p>Haz movimientos suaves y evita forzar articulaciones o músculos.</p></section>
+<section class="mini-card"><span class="mini-symbol">⏱</span><h3>Pausas activas</h3><p>Levántate, cambia de postura y realiza pequeños movimientos durante el día.</p></section>
+</div>
+<h2>Cómo empezar poco a poco</h2>
+<ol class="number-list"><li><strong>Elige algo que disfrutes.</strong> La actividad más útil para empezar es una que puedas realizar de manera constante y segura.</li><li><strong>Comienza con periodos cortos.</strong> Aumenta gradualmente el tiempo o la intensidad según cómo te sientas.</li><li><strong>Escucha a tu cuerpo.</strong> Descansa si lo necesitas y evita compararte con otras personas.</li><li><strong>Hazlo parte de tu día.</strong> Puedes caminar, bailar o realizar pausas activas en momentos disponibles.</li></ol>
+<div class="notice-box"><h2>Antes de iniciar</h2><p>Si tienes una condición de salud, molestias persistentes o planeas comenzar una rutina intensa, consulta a un profesional de la salud para recibir orientación adecuada. Detén la actividad si presentas síntomas preocupantes.</p></div>
+<h2>Fuentes consultadas</h2>
+<ul class="sources"><li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" rel="noopener noreferrer" target="_blank">Organización Mundial de la Salud — Physical activity</a>.</li><li><a href="https://www.cdc.gov/physical-activity-basics/" rel="noopener noreferrer" target="_blank">Centers for Disease Control and Prevention — Physical Activity Basics</a>.</li></ul>
+<a class="back-link" href="#temas">↑ Volver a los temas</a>
+</div>
+<aside class="article-aside">
+<div class="aside-card"><span class="aside-icon">✦</span><h2>Un paso a la vez</h2><p>Busca una forma de movimiento que disfrutes. Caminar, bailar o hacer pausas activas también cuentan.</p></div>
+<div class="aside-card aside-soft"><h2>Recuerda</h2><p>Las necesidades y circunstancias de cada persona son diferentes.</p></div>
+</aside>
+</article>
+</section><section class="single-page-section" id="descanso">
+<section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">VIVESANO · BIENESTAR Y SALUD</span><h1>Descanso</h1><p>Comprende la importancia del sueño y conoce hábitos generales que pueden favorecer un descanso reparador.</p></div></section>
+<article class="content-layout">
+<div class="article-main">
+<div class="summary-box"><span class="eyebrow">EN RESUMEN</span><p>Descansar permite recuperar energía. Dormir y hacer pausas durante el día son parte importante del cuidado integral.</p></div>
+<h2>El valor del sueño</h2>
+<p>El sueño participa en procesos relacionados con la memoria, la atención, el estado de ánimo y la recuperación física. Las necesidades de sueño cambian según la edad y las características de cada persona.</p>
+<h2>Hábitos que pueden ayudar</h2>
+<ul class="check-list"><li><strong>Mantén horarios regulares:</strong> intenta acostarte y levantarte a horas similares cuando sea posible.</li><li><strong>Prepara tu espacio:</strong> procura un ambiente cómodo, tranquilo y con poca luz.</li><li><strong>Establece una rutina relajante:</strong> dedica unos minutos a leer, escuchar música tranquila o realizar respiraciones suaves.</li><li><strong>Reduce estímulos antes de dormir:</strong> limita el uso de pantallas si notas que interfiere con tu descanso.</li><li><strong>Haz pausas:</strong> durante el día, cambia de postura y toma descansos breves cuando lo necesites.</li></ul>
+<div class="remember-box"><h2>Recuerda</h2><p>Una noche de descanso no es igual para todas las personas. Si tienes dificultades frecuentes para dormir, somnolencia intensa durante el día o un problema que afecta tu vida cotidiana, busca orientación profesional.</p></div>
+<h2>Fuentes consultadas</h2>
+<ul class="sources"><li><a href="https://www.cdc.gov/sleep/about/index.html" rel="noopener noreferrer" target="_blank">Centers for Disease Control and Prevention — About Sleep</a>.</li><li><a href="https://www.nhlbi.nih.gov/health/sleep" rel="noopener noreferrer" target="_blank">National Heart, Lung, and Blood Institute — Sleep</a>.</li></ul>
+<a class="back-link" href="#temas">↑ Volver a los temas</a>
+</div>
+<aside class="article-aside">
+<div class="aside-card"><span class="aside-icon">✦</span><h2>Un paso a la vez</h2><p>Cuida tus momentos de recuperación: una rutina tranquila y pausas durante el día pueden marcar una diferencia.</p></div>
+<div class="aside-card aside-soft"><h2>Recuerda</h2><p>Las necesidades y circunstancias de cada persona son diferentes.</p></div>
+</aside>
+</article>
+</section><section class="single-page-section" id="autocuidado">
+<section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">VIVESANO · BIENESTAR Y SALUD</span><h1>Autocuidado</h1><p>Encuentra ideas cotidianas para atender tus necesidades, organizar tu tiempo y cuidar de ti.</p></div></section>
+<article class="content-layout">
+<div class="article-main">
+<div class="summary-box"><span class="eyebrow">EN RESUMEN</span><p>El autocuidado reúne decisiones y actividades cotidianas que ayudan a atender las necesidades físicas, emocionales y sociales.</p></div>
+<h2>Pequeñas acciones, grandes hábitos</h2>
+<p>Cuidarte no significa hacerlo todo perfectamente. Puede comenzar con acciones sencillas y realistas que se adapten a tu tiempo, recursos y circunstancias.</p>
+<div class="info-grid">
+<section class="mini-card"><span class="mini-symbol">🗓</span><h3>Organiza tu tiempo</h3><p>Prioriza lo importante y divide las tareas grandes en pasos pequeños.</p></section>
+<section class="mini-card"><span class="mini-symbol">🚰</span><h3>Atiende tu cuerpo</h3><p>Procura alimentarte, hidratarte, descansar y moverte de acuerdo con tus necesidades.</p></section>
+<section class="mini-card"><span class="mini-symbol">🤝</span><h3>Conecta con otros</h3><p>Dedica tiempo a personas de confianza y pide ayuda cuando la necesites.</p></section>
+<section class="mini-card"><span class="mini-symbol">🌱</span><h3>Reserva tiempo personal</h3><p>Busca una actividad agradable que te permita hacer una pausa.</p></section>
+</div>
+<h2>Una lista sencilla para tu día</h2>
+<ul class="check-list"><li>Identifica una prioridad realista para hoy.</li><li>Haz una pausa breve entre actividades.</li><li>Realiza una actividad que disfrutes.</li><li>Establece límites respetuosos cuando sea necesario.</li><li>Reconoce tus avances, aunque sean pequeños.</li></ul>
+<div class="remember-box"><h2>Recuerda</h2><p>El autocuidado no reemplaza la atención médica o psicológica cuando se necesita. Pedir apoyo también es una forma de cuidarte.</p></div>
+<h2>Fuentes consultadas</h2>
+<ul class="sources"><li><a href="https://www.paho.org/" rel="noopener noreferrer" target="_blank">Organización Panamericana de la Salud</a>.</li><li><a href="https://www.who.int/health-topics/health-promotion" rel="noopener noreferrer" target="_blank">Organización Mundial de la Salud — Health promotion</a>.</li></ul>
+<a class="back-link" href="#temas">↑ Volver a los temas</a>
+</div>
+<aside class="article-aside">
+<div class="aside-card"><span class="aside-icon">✦</span><h2>Un paso a la vez</h2><p>Reserva un momento para atender tus necesidades. Organizar una prioridad pequeña también es autocuidado.</p></div>
+<div class="aside-card aside-soft"><h2>Recuerda</h2><p>Las necesidades y circunstancias de cada persona son diferentes.</p></div>
+</aside>
+</article>
+</section><section class="single-page-section" id="bienestar-emocional">
+<section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">VIVESANO · BIENESTAR Y SALUD</span><h1>Bienestar emocional</h1><p>Aprende sobre el reconocimiento de emociones, la respiración consciente y la importancia de buscar apoyo.</p></div></section>
+<article class="content-layout">
+<div class="article-main">
+<div class="summary-box"><span class="eyebrow">EN RESUMEN</span><p>El bienestar emocional implica reconocer lo que sentimos, comprender nuestras necesidades y desarrollar formas saludables de afrontar los momentos cotidianos.</p></div>
+<h2>Reconoce tus emociones</h2>
+<p>Las emociones forman parte de la experiencia humana. Ponerles nombre —por ejemplo, alegría, tristeza, enojo, miedo o preocupación— puede ayudar a identificar qué necesitamos en cada situación. No hay que juzgarse por sentirlas.</p>
+<h2>Prácticas sencillas para el día a día</h2>
+<div class="info-grid">
+<section class="mini-card"><span class="mini-symbol">🌬</span><h3>Respira con calma</h3><p>Haz una pausa y respira de manera cómoda, sin forzar el ritmo ni contener el aire.</p></section>
+<section class="mini-card"><span class="mini-symbol">📝</span><h3>Escribe cómo te sientes</h3><p>Anotar tus pensamientos puede ayudarte a reconocer patrones y necesidades.</p></section>
+<section class="mini-card"><span class="mini-symbol">🌿</span><h3>Vuelve al presente</h3><p>Observa con calma lo que ves, escuchas y sientes a tu alrededor.</p></section>
+<section class="mini-card"><span class="mini-symbol">💬</span><h3>Conversa</h3><p>Hablar con alguien de confianza puede ayudarte a sentirte acompañado.</p></section>
+</div>
+<h2>Cuando necesitas apoyo</h2>
+<p>Buscar ayuda no es una señal de debilidad. Si tus emociones te generan malestar persistente, interfieren con tus actividades o sientes que no puedes afrontarlas, considera hablar con un profesional de la salud mental.</p>
+<div class="support-box"><span aria-hidden="true" class="support-icon">♡</span><div><h2>Está bien pedir ayuda</h2><p>Acércate a una persona de confianza o a un servicio profesional de salud. Si existe un peligro inmediato para ti o alguien más, contacta los servicios de emergencia de tu localidad.</p></div></div>
+<h2>Fuentes consultadas</h2>
+<ul class="sources"><li><a href="https://www.who.int/health-topics/mental-health" rel="noopener noreferrer" target="_blank">Organización Mundial de la Salud — Mental health</a>.</li><li><a href="https://www.paho.org/en/topics/mental-health" rel="noopener noreferrer" target="_blank">Organización Panamericana de la Salud — Mental health</a>.</li></ul>
+<a class="back-link" href="#temas">↑ Volver a los temas</a>
+</div>
+<aside class="article-aside">
+<div class="aside-card"><span class="aside-icon">✦</span><h2>Un paso a la vez</h2><p>Date permiso de reconocer cómo te sientes. Hablar con alguien de confianza también puede ayudarte.</p></div>
+<div class="aside-card aside-soft"><h2>Recuerda</h2><p>Las necesidades y circunstancias de cada persona son diferentes.</p></div>
+</aside>
+</article>
+</section><section class="single-page-section" id="acerca">
+<section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">VIVESANO · BIENESTAR Y SALUD</span><h1>Acerca de ViveSano</h1><p>Conoce el propósito, el equipo y la metodología de desarrollo del proyecto ViveSano.</p></div></section>
+<article class="content-layout">
+<div class="article-main">
+<div class="summary-box"><span class="eyebrow">NUESTRO PROPÓSITO</span><p>ViveSano es una aplicación web informativa y educativa enfocada en la salud y el bienestar integral. Busca ofrecer información clara, accesible y organizada para promover hábitos saludables.</p></div>
+<h2>¿Qué queremos lograr?</h2>
+<p>Facilitar el acceso a información general sobre alimentación equilibrada, actividad física, descanso, autocuidado y bienestar emocional. El sitio está dirigido a jóvenes y adultos que desean conocer ideas para mejorar sus hábitos, sin necesidad de conocimientos previos sobre salud.</p>
+<h2>Equipo de desarrollo</h2>
+<div class="team-grid"><div class="team-card"><span class="team-avatar">FM</span><h3>Fabio Sadot Marquez Morales</h3><p>Requisitos, priorización y seguimiento del proyecto.</p></div><div class="team-card"><span class="team-avatar">CR</span><h3>Carlos Eduardo Rodriguez Cuahua</h3><p>Estructura técnica y desarrollo.</p></div></div>
+<h2>Metodología y tecnologías</h2>
+<p>El documento del proyecto propone trabajar con <strong>Extreme Programming (XP)</strong>, mediante iteraciones semanales, programación en pareja, pruebas, integración frecuente y refactorización. La tecnología utilizada para el desarrollo del sistema es <strong>Ruby on Rails</strong>.</p>
+<p>El sistema ViveSano está planteado para desarrollarse con <strong>Ruby on Rails</strong>.</p>
+<h2 id="acerca-aviso">Aviso de uso responsable</h2>
+<div class="notice-box"><p>ViveSano tiene carácter exclusivamente informativo. No está diseñado para diagnosticar enfermedades, prescribir tratamientos ni sustituir la atención de profesionales de la salud. La información general del sitio no reemplaza una consulta individual.</p></div>
+<h2>Fuentes generales</h2>
+<ul class="sources"><li><a href="https://www.who.int/" rel="noopener noreferrer" target="_blank">Organización Mundial de la Salud (OMS)</a>.</li><li><a href="https://www.paho.org/" rel="noopener noreferrer" target="_blank">Organización Panamericana de la Salud (OPS)</a>.</li><li><a href="https://www.gob.mx/salud" rel="noopener noreferrer" target="_blank">Secretaría de Salud de México</a>.</li></ul>
+<a class="back-link" href="#temas">↑ Volver a los temas</a>
+</div>
+<aside class="article-aside">
+<div class="aside-card"><span class="aside-icon">✦</span><h2>Un paso a la vez</h2><p>ViveSano reúne información general para orientar, aprender y fomentar hábitos saludables de manera gradual.</p></div>
+<div class="aside-card aside-soft"><h2>Recuerda</h2><p>Las necesidades y circunstancias de cada persona son diferentes.</p></div>
+</aside>
+</article>
+</section></main>
+<div id="site-footer"></div>
+</body>
+</html>
